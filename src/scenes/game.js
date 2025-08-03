@@ -11,13 +11,11 @@ export default function game() {
     kaplayCtx.add([
       kaplayCtx.sprite("background"),
       kaplayCtx.pos(0, 0),
-      kaplayCtx.scale(2),
       kaplayCtx.opacity(0.8),
     ]),
     kaplayCtx.add([
       kaplayCtx.sprite("background"),
       kaplayCtx.pos(bgPieceWidth, 0),
-      kaplayCtx.scale(2),
       kaplayCtx.opacity(0.8),
     ]),
   ];
@@ -149,12 +147,12 @@ export default function game() {
     if (player.isGrounded()) scoreMultiplier = 0;
 
     if (bgPieces[1].pos.x < 0) {
-      bgPieces[0].moveTo(bgPieces[1].pos.x + bgPieceWidth * 2, 0);
+      bgPieces[0].moveTo(bgPieces[1].pos.x + bgPieceWidth, 0);
       bgPieces.push(bgPieces.shift());
     }
 
     bgPieces[0].move(-100, 0);
-    bgPieces[1].moveTo(bgPieces[0].pos.x + bgPieceWidth * 2, 0);
+    bgPieces[1].moveTo(bgPieces[0].pos.x + bgPieceWidth, 0);
 
     // for jump effect
     bgPieces[0].moveTo(bgPieces[0].pos.x, -player.pos.y / 10 - 50);
